@@ -374,3 +374,6 @@ def isNewArchitectureEnabled() {
     return project.hasProperty("newArchEnabled") && project.newArchEnabled == "true"
 }
 
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}
